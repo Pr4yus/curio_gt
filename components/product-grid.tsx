@@ -1,124 +1,71 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog"
-import { Instagram, MessageCircle, Facebook, Info } from "lucide-react"
+import { Instagram, MessageCircle, Facebook, Info, Package } from "lucide-react"
 
-const PRODUCTS = [
-  {
-    id: 1,
-    name: "Poncho Shark Surf",
-    description:
-      "Poncho de microfibra para niños con diseño de tiburón surfista. Secado rápido y ultra suave, ideal para la piscina o playa.",
-    price: "Q125",
-    image: "/shark-poncho.jpg",
-    socialLinks: {
-      instagram: "#",
-      whatsapp: "https://wa.me/50212345678",
-      facebook: "#",
-    },
-  },
-  {
-    id: 2,
-    name: "Peluche Stitch Edition",
-    description: "El experimento 626 llegó para quedarse. Peluche suave de alta calidad, perfecto para regalar.",
-    price: "Q145",
-    image: "/stitch-plush.jpg",
-    socialLinks: {
-      instagram: "#",
-      whatsapp: "https://wa.me/50212345678",
-      facebook: "#",
-    },
-  },
-  {
-    id: 3,
-    name: "Oso de Peluche Love Light",
-    description:
-      "Oso de peluche rosa que brilla. Su corazón se ilumina con colores suaves, creando un ambiente mágico.",
-    price: "Q185",
-    image: "/glowing-bear.jpg",
-    socialLinks: {
-      instagram: "#",
-      whatsapp: "https://wa.me/50212345678",
-      facebook: "#",
-    },
-  },
-  {
-    id: 4,
-    name: "TV Retro Phone Stand",
-    description:
-      "Transforma tu celular en una televisión retro. Funciona como caja de pañuelos y soporte para ver tus series favoritas.",
-    price: "Q95",
-    image: "/retro-tv-stand.jpg",
-    socialLinks: {
-      instagram: "#",
-      whatsapp: "https://wa.me/50212345678",
-      facebook: "#",
-    },
-  },
-  {
-    id: 5,
-    name: "Hand Sign Car LED",
-    description:
-      "Exprésate en el tráfico con este accesorio LED para auto. Control remoto para diferentes señales de mano.",
-    price: "Q210",
-    image: "/car-hand-led.jpg",
-    socialLinks: {
-      instagram: "#",
-      whatsapp: "https://wa.me/50212345678",
-      facebook: "#",
-    },
-  },
-  {
-    id: 6,
-    name: "Burger Lunch Box",
-    description: "¡La lonchera más divertida! Con múltiples capas para separar tus alimentos, incluye cubiertos.",
-    price: "Q85",
-    image: "/burger-lunchbox.jpg",
-    socialLinks: {
-      instagram: "#",
-      whatsapp: "https://wa.me/50212345678",
-      facebook: "#",
-    },
-  },
-  {
-    id: 7,
-    name: "Hair Stylist 3-in-1",
-    description: "Seca, peina y da volumen en un solo paso. Diseño ergonómico para un acabado de salón en casa.",
-    price: "Q275",
-    image: "/hair-dryer-brush.jpg",
-    socialLinks: {
-      instagram: "#",
-      whatsapp: "https://wa.me/50212345678",
-      facebook: "#",
-    },
-  },
-  {
-    id: 8,
-    name: "Space Rocket Poncho",
-    description: "Para los pequeños astronautas. Poncho con capucha de diseño espacial, ideal para después del baño.",
-    price: "Q125",
-    image: "/rocket-poncho.jpg",
-    socialLinks: {
-      instagram: "#",
-      whatsapp: "https://wa.me/50212345678",
-      facebook: "#",
-    },
-  },
-]
+interface Product {
+  id: number
+  name: string
+  description: string
+  price: string
+  image: string
+  stock: number
+  available: boolean
+}
+
+const SOCIAL_LINKS = {
+  instagram: "https://www.instagram.com/curioo.gt/",
+  whatsapp: "https://wa.me/50251354143",
+  facebook: "#", // Próximamente
+}
 
 export function ProductGrid() {
-  const [selectedProduct, setSelectedProduct] = useState<(typeof PRODUCTS)[0] | null>(null)
+  const [products, setProducts] = useState<Product[]>([])
+  const [loading, setLoading] = useState(true)
+  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null)
+
+  useEffect(() => {
+    async function fetchProducts() {
+      try {
+        const response = await fetch('/api/products')
+        const data = await response.json()
+        setProducts(data)
+      } catch (error) {
+        console.error('Error fetching products:', error)
+      } finally {
+        setLoading(false)
+      }
+    }
+    fetchProducts()
+  }, [])
+
+  if (loading) {
+    return (
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        {[...Array(8)].map((_, i) => (
+          <div key={i} className="bg-white rounded-3xl overflow-hidden border shadow-sm animate-pulse">
+            <div className="aspect-square bg-muted" />
+            <div className="p-6 space-y-3">
+              <div className="h-6 bg-muted rounded" />
+              <div className="h-4 bg-muted rounded w-3/4" />
+              <div className="h-10 bg-muted rounded" />
+            </div>
+          </div>
+        ))}
+      </div>
+    )
+  }
 
   return (
     <>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-        {PRODUCTS.map((product) => (
+        {products.map((product) => (
           <div
             key={product.id}
-            className="group relative bg-white rounded-3xl overflow-hidden border shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 cursor-pointer"
+            className={`group relative bg-white rounded-3xl overflow-hidden border shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 cursor-pointer ${!product.available ? 'opacity-75' : ''}`}
             onClick={() => setSelectedProduct(product)}
           >
             <div className="aspect-square relative overflow-hidden bg-muted">
@@ -131,6 +78,20 @@ export function ProductGrid() {
               <div className="absolute top-4 right-4 bg-brand-pink text-white px-3 py-1 rounded-full font-bold text-sm">
                 {product.price}
               </div>
+              {/* Stock indicator */}
+              {!product.available && (
+                <div className="absolute inset-0 bg-black/50 flex items-center justify-center">
+                  <span className="bg-red-500 text-white px-4 py-2 rounded-full font-bold text-sm">
+                    Agotado
+                  </span>
+                </div>
+              )}
+              {product.available && product.stock <= 3 && product.stock > 0 && (
+                <div className="absolute top-4 left-4 bg-orange-500 text-white px-2 py-1 rounded-full text-xs font-bold flex items-center gap-1">
+                  <Package className="w-3 h-3" />
+                  ¡Últimos {product.stock}!
+                </div>
+              )}
             </div>
             <div className="p-6">
               <h3 className="text-xl font-bold text-brand-navy mb-2 group-hover:text-brand-pink transition-colors">
@@ -140,9 +101,10 @@ export function ProductGrid() {
               <Button
                 variant="outline"
                 className="w-full rounded-full border-brand-navy text-brand-navy hover:bg-brand-navy hover:text-white group-hover:border-brand-pink group-hover:bg-brand-pink bg-transparent"
+                disabled={!product.available}
               >
                 <Info className="w-4 h-4 mr-2" />
-                Ver Detalles
+                {product.available ? 'Ver Detalles' : 'Sin Stock'}
               </Button>
             </div>
           </div>
@@ -160,11 +122,29 @@ export function ProductGrid() {
                   fill
                   className="object-cover"
                 />
+                {!selectedProduct.available && (
+                  <div className="absolute inset-0 bg-black/50 flex items-center justify-center">
+                    <span className="bg-red-500 text-white px-4 py-2 rounded-full font-bold">
+                      Agotado
+                    </span>
+                  </div>
+                )}
               </div>
               <div className="p-8 flex flex-col justify-center">
                 <DialogHeader className="mb-6">
                   <DialogTitle className="text-3xl font-bold text-brand-navy">{selectedProduct.name}</DialogTitle>
-                  <div className="text-2xl font-bold text-brand-pink mt-2">{selectedProduct.price}</div>
+                  <div className="flex items-center gap-3 mt-2">
+                    <span className="text-2xl font-bold text-brand-pink">{selectedProduct.price}</span>
+                    {selectedProduct.available ? (
+                      <span className="text-sm text-green-600 bg-green-100 px-2 py-1 rounded-full">
+                        {selectedProduct.stock} disponibles
+                      </span>
+                    ) : (
+                      <span className="text-sm text-red-600 bg-red-100 px-2 py-1 rounded-full">
+                        Sin stock
+                      </span>
+                    )}
+                  </div>
                   <DialogDescription className="text-base pt-4 leading-relaxed">
                     {selectedProduct.description}
                   </DialogDescription>
@@ -172,13 +152,20 @@ export function ProductGrid() {
 
                 <div className="space-y-4">
                   <p className="text-sm font-semibold text-brand-navy uppercase tracking-wider">
-                    ¿Te interesa? Contáctanos:
+                    {selectedProduct.available ? '¿Te interesa? Contáctanos:' : 'Consulta disponibilidad:'}
                   </p>
                   <div className="grid grid-cols-1 gap-3">
-                    <Button asChild className="bg-[#25D366] hover:bg-[#128C7E] text-white font-bold rounded-xl h-12">
-                      <a href={selectedProduct.socialLinks.whatsapp} target="_blank" rel="noopener noreferrer">
+                    <Button
+                      asChild
+                      className="bg-[#25D366] hover:bg-[#128C7E] text-white font-bold rounded-xl h-12"
+                    >
+                      <a
+                        href={`${SOCIAL_LINKS.whatsapp}?text=¡Hola! Me interesa el producto: ${selectedProduct.name}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
                         <MessageCircle className="w-5 h-5 mr-2" />
-                        Comprar por WhatsApp
+                        {selectedProduct.available ? 'Comprar por WhatsApp' : 'Consultar por WhatsApp'}
                       </a>
                     </Button>
                     <Button
@@ -186,7 +173,7 @@ export function ProductGrid() {
                       variant="outline"
                       className="border-[#E1306C] text-[#E1306C] hover:bg-[#E1306C] hover:text-white font-bold rounded-xl h-12 bg-transparent"
                     >
-                      <a href={selectedProduct.socialLinks.instagram} target="_blank" rel="noopener noreferrer">
+                      <a href={SOCIAL_LINKS.instagram} target="_blank" rel="noopener noreferrer">
                         <Instagram className="w-5 h-5 mr-2" />
                         Ver en Instagram
                       </a>
@@ -194,12 +181,13 @@ export function ProductGrid() {
                     <Button
                       asChild
                       variant="outline"
-                      className="border-[#1877F2] text-[#1877F2] hover:bg-[#1877F2] hover:text-white font-bold rounded-xl h-12 bg-transparent"
+                      className="border-[#1877F2] text-[#1877F2] hover:bg-[#1877F2] hover:text-white font-bold rounded-xl h-12 bg-transparent opacity-50 cursor-not-allowed"
+                      disabled
                     >
-                      <a href={selectedProduct.socialLinks.facebook} target="_blank" rel="noopener noreferrer">
+                      <span>
                         <Facebook className="w-5 h-5 mr-2" />
-                        Ver en Facebook
-                      </a>
+                        Facebook - Próximamente
+                      </span>
                     </Button>
                   </div>
                 </div>

@@ -11,14 +11,16 @@ export function Header() {
           </div>
         </Link>
         <nav className="hidden md:flex items-center gap-8">
-          <Link href="#catalog" className="text-sm font-medium hover:text-brand-pink transition-colors">
+          <Link href="/#catalog" className="text-sm font-medium hover:text-brand-pink transition-colors">
             Catálogo
           </Link>
-          <Link href="#" className="text-sm font-medium hover:text-brand-pink transition-colors">
+          <Link href="/about" className="text-sm font-medium hover:text-brand-pink transition-colors">
             Sobre Nosotros
           </Link>
           <Link
-            href="https://wa.me/your-number"
+            href="https://wa.me/50251354143"
+            target="_blank"
+            rel="noopener noreferrer"
             className="bg-brand-navy text-brand-cyan px-5 py-2 rounded-full text-sm font-bold hover:bg-brand-navy/90 transition-all transform hover:scale-105"
           >
             Contáctanos

@@ -1,3 +1,4 @@
+import Link from "next/link"
 import { Instagram, Facebook, MessageCircle } from "lucide-react"
 
 export function Footer() {
@@ -16,24 +17,19 @@ export function Footer() {
           <h4 className="text-lg font-bold">Navegación</h4>
           <ul className="space-y-2 text-brand-cyan/70">
             <li>
-              <a href="#" className="hover:text-brand-pink transition-colors">
+              <Link href="/" className="hover:text-brand-pink transition-colors">
                 Inicio
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="#catalog" className="hover:text-brand-pink transition-colors">
+              <Link href="/#catalog" className="hover:text-brand-pink transition-colors">
                 Catálogo
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="#" className="hover:text-brand-pink transition-colors">
-                Preguntas Frecuentes
-              </a>
-            </li>
-            <li>
-              <a href="#" className="hover:text-brand-pink transition-colors">
-                Envíos
-              </a>
+              <Link href="/about" className="hover:text-brand-pink transition-colors">
+                Sobre Nosotros
+              </Link>
             </li>
           </ul>
         </div>
@@ -42,20 +38,27 @@ export function Footer() {
           <h4 className="text-lg font-bold">Síguenos</h4>
           <div className="flex gap-4">
             <a
-              href="#"
+              href="https://www.instagram.com/curioo.gt/"
+              target="_blank"
+              rel="noopener noreferrer"
               className="w-10 h-10 rounded-full bg-brand-cyan/10 flex items-center justify-center hover:bg-brand-pink transition-all"
+              aria-label="Instagram"
             >
               <Instagram className="w-5 h-5" />
             </a>
             <a
               href="#"
-              className="w-10 h-10 rounded-full bg-brand-cyan/10 flex items-center justify-center hover:bg-brand-pink transition-all"
+              className="w-10 h-10 rounded-full bg-brand-cyan/10 flex items-center justify-center hover:bg-brand-pink transition-all opacity-50 cursor-not-allowed"
+              aria-label="Facebook - Próximamente"
             >
               <Facebook className="w-5 h-5" />
             </a>
             <a
-              href="#"
+              href="https://wa.me/50251354143"
+              target="_blank"
+              rel="noopener noreferrer"
               className="w-10 h-10 rounded-full bg-brand-cyan/10 flex items-center justify-center hover:bg-brand-pink transition-all"
+              aria-label="WhatsApp"
             >
               <MessageCircle className="w-5 h-5" />
             </a>
